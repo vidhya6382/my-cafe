@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout / Details Collection</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#c4823f; --muted:#93a3b3; --glass: rgba(255,255,255,0.04);
+      --radius:12px; --maxw:820px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center; background:linear-gradient(to right, rgb(35, 32, 26),rgb(88, 76, 52),rgb(51, 45, 33)); color:#e6eef3;
+      padding:32px;
+    }
+
+    .card{width:100%; max-width:var(--maxw); background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:var(--radius); padding:28px; box-shadow:0 10px 30px rgba(2,6,23,0.6);}
+
+    h1{margin:0 0 6px; font-size:20px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+
+    form{display:grid; grid-template-columns:1fr 360px; gap:18px}
+    .fields{display:flex; flex-direction:column; gap:12px}
+    label{font-size:13px; color:#cfeaf0}
+    input[type=text], input[type=tel], textarea, input[type=email]{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:var(--glass); color:inherit; outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:100px; resize:vertical}
+
+    .row{display:flex; gap:12px}
+    .half{flex:1}
+    .summary{ background:rgba(255,255,255,0.02); padding:14px; border-radius:10px; height:100%; display:flex; flex-direction:column; gap:12px}
+    .summary .box{padding:10px; border-radius:8px; background:rgba(0,0,0,0.25)}
+
+    .payment-methods{display:flex; gap:8px; flex-direction:column}
+    .pm-row{display:flex; gap:8px; align-items:center}
+    .pm-row input{margin-right:8px}
+
+    #back{display:inline-block; padding:10px 10px; border-radius:10px; border:none;  font-weight:600}
+    .btn{display:inline-block; padding:10px 10px; border-radius:10px; border:none; cursor:pointer; font-weight:600}
+    .btn-primary{background:var(--accent); color:#042027}
+    .btn-ghost{background:transparent; color:var(--accent); border:1px solid rgba(255,255,255,0.04)}
+
+    .small{font-size:13px; color:var(--muted)}
+    .note{font-size:13px; color:var(--muted); margin-top:6px}
+
+    .hidden{display:none}
+    .error{color:#ffb4b4; font-size:13px}
+    @media (max-width:880px){
+      form{grid-template-columns:1fr}
+      .summary{order:2}
+    }
+    .arrow{
+        font-size: large;
+        color:white;
+        background-color: #c4823f;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>Checkout — Enter your details</h1>
+    <p class="lead">We only collect the info necessary to process and deliver your order. Payments are simulated in this demo.</p>
+
+    <form id="checkoutForm" novalidate>
+      <div class="fields">
+        <div>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Priya Sharma" required />
+          <div id="nameError" class="error hidden">Please enter your name (2+ characters).</div>
+        </div>
+
+        <div class="row">
+          <div class="half">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="9876543210" maxlength="15" required />
+            <div id="phoneError" class="error hidden">Enter a valid phone number (7–15 digits).</div>
+          </div>
+
+          <div class="half">
+            <label for="altPhone">Alt. phone (optional)</label>
+            <input id="altPhone" name="altPhone" type="tel" placeholder="optional" maxlength="15" />
+          </div>
+        </div>
+
+        <div>
+          <label for="address">Delivery address</label>
+          <textarea id="address" name="address" placeholder="House no, street, area, city, state, pincode" required></textarea>
+          <div id="addressError" class="error hidden">Please enter a delivery address (10+ characters).</div>
+        </div>
+
+        <div>
+          <label for="instructions">Delivery instructions (optional)</label>
+          <input id="instructions" name="instructions" type="text" placeholder="Leave at reception / call on arrival" />
+        </div>
+
+        <div>
+          <label for="email">Email (optional)</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" />
+        </div>
+
+      </div>
+
+      <aside class="summary" aria-label="Order & payment summary">
+        <div class="box">
+          <strong>Order summary</strong>
+          <p class="small">This is a demo — replace with your cart items and dynamic pricing.</p>
+          <ul class="small">
+            <li>Example Item A — ₹350</li>
+            <li>Example Item B — ₹150</li>
+          </ul>
+          <p style="margin:6px 0 0"><strong>Total: ₹500</strong></p>
+        </div>
+
+        <div class="box">
+          <strong>Payment method</strong>
+          <div class="payment-methods">
+            <label class="pm-row"><input type="radio" name="payment" value="cod" checked> Cash on delivery</label>
+            <label class="pm-row"><input type="radio" name="payment" value="online"> Online payment (card / UPI)</label>
+          </div>
+          <div id="payNote" class="note">For online payments we simulate a payment popup.</div>
+        </div>
+
+        <div id="cardArea" class="box hidden">
+          <strong>Enter card / online details</strong>
+          <div style="margin-top:8px">
+            <label class="small">Card number</label>
+            <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" />
+            <div id="cardError" class="error hidden">Enter a valid 12–19 digit card or UPI reference.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto; display:flex; gap:8px; justify-content:space-between; align-items:center;">
+          <div>
+            <button type="button" id="saveBtn" class="btn btn-ghost">Save for later</button>
+            <div id="saveMsg" class="small note hidden">Saved to localStorage.</div>
+          </div>
+          <div>
+           
+            <button type="reset" class="btn">Reset</button>
+            <button type="submit" class="btn btn-primary">Place order</button>
+          </div>
+        </div>
+
+      </aside>
+
+    </form>
+
+    <div id="result" class="hidden" style="margin-top:16px; padding:12px; background:rgba(255,255,255,0.02); border-radius:8px;"></div>
+  </div>
+
+  <script>
+    // Simple validation and handling — replace hooks with your server calls.
+    const form = document.getElementById('checkoutForm');
+    const paymentRadios = Array.from(document.querySelectorAll('input[name="payment"]'));
+    const cardArea = document.getElementById('cardArea');
+
+    function show(el){ el.classList.remove('hidden'); }
+    function hide(el){ el.classList.add('hidden'); }
+
+    paymentRadios.forEach(r => r.addEventListener('change', ()=>{
+      if(document.querySelector('input[name="payment"]:checked').value === 'online') show(cardArea); else hide(cardArea);
+    }));
+
+    // small validators
+    function validName(v){ return v && v.trim().length>1 }
+    function validPhone(v){ return /^\d{7,15}$/.test(v.replace(/\s+/g,'')) }
+    function validAddress(v){ return v && v.trim().length>9 }
+    function validCard(v){ return /^\d{6,19}$/.test(v.replace(/\s+/g,'')) }
+
+    function setErr(id, show){ const el = document.getElementById(id); if(show) el.classList.remove('hidden'); else el.classList.add('hidden'); }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(form);
+      const values = Object.fromEntries(data.entries());
+
+      let ok = true;
+      if(!validName(values.name)){ setErr('nameError', true); ok=false } else setErr('nameError', false);
+      if(!validPhone(values.phone)){ setErr('phoneError', true); ok=false } else setErr('phoneError', false);
+      if(!validAddress(values.address)){ setErr('addressError', true); ok=false } else setErr('addressError', false);
+
+      if(values.payment === 'online'){
+        if(!validCard(values.cardNumber || '')){ setErr('cardError', true); ok=false } else setErr('cardError', false);
+      }
+
+      if(!ok) return;
+
+      // Build the payload you would send to your server
+      const payload = {
+        name: values.name.trim(), phone: values.phone.replace(/\s+/g,''), altPhone: values.altPhone||'', address: values.address.trim(), instructions: values.instructions||'', email: values.email||'', payment: values.payment, cardRef: values.cardNumber||''
+      };
+
+      // Demo: simulate server + payment
+      if(payload.payment === 'online'){
+        simulatePayment(payload).then(res => {
+          if(res.paid){ showResult(true, payload, 'Online payment succeeded (simulated).'); }
+          else showResult(false, payload, 'Payment failed.');
+        })
+      } else {
+        showResult(true, payload, 'Order placed. Please keep ₹500 ready for Cash on Delivery.');
+      }
+
+    });
+
+    function showResult(success, payload, message){
+      alert(message);
+    }
+
+    // Fake payment flow (replace with real integration)
+    function simulatePayment(payload){
+      return new Promise(resolve => {
+        // simple confirm dialog to simulate user entering payment
+        setTimeout(()=>{
+          const ok = confirm('Simulate online payment now? (OK = success, Cancel = fail)');
+          resolve({paid: ok});
+        }, 300);
+      });
+    }
+
+    // Save/Load example
+    document.getElementById('saveBtn').addEventListener('click', ()=>{
+      const data = new FormData(form);
+      const obj = Object.fromEntries(data.entries());
+      localStorage.setItem('checkoutDraft', JSON.stringify(obj));
+      document.getElementById('saveMsg').classList.remove('hidden');
+      setTimeout(()=>document.getElementById('saveMsg').classList.add('hidden'), 2500);
+    });
+
+    // hydrate if saved
+    (function(){
+      const draft = localStorage.getItem('checkoutDraft');
+      if(!draft) return;
+      try{ const obj = JSON.parse(draft); Object.keys(obj).forEach(k=>{ const el=document.querySelector('[name="'+k+'"]'); if(!el) return; if(el.type === 'radio'){
+        const r = document.querySelector('[name="'+k+'"][value="'+obj[k]+'"]'); if(r) r.checked = true;
+      } else el.value = obj[k]; });
+      // ensure card area visibility
+      if(document.querySelector('input[name="payment"]:checked').value === 'online') show(cardArea);
+      }catch(e){/*ignore*/}
+    })();
+
+  </script>
+</body>
+</html>

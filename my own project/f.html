@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Details</title>
+  <link rel="stylesheet" a href="style.css">
+  <style>
+    /* Details Page Layout */
+    .details-container {
+      max-width: 900px;
+      margin: 140px auto;
+      display: flex;
+      gap: 40px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .details-container img {
+      width: 350px;
+      height: 260px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #d4a256;
+    }
+
+    .details-info h2 {
+      color: #d4a256;
+      margin-bottom: 10px;
+    }
+
+    .details-info h3 {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .details-info p {
+      line-height: 1.8;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .addtocart-btn {
+      background: #d4a256;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: black;
+    }
+
+    .addtocart-btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .details-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .details-container img {
+        width: 100%;
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">Foodie</div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active4" href="menu.html">Menu</a></li>
+      <li><a href="order.html">Orders</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<!-- Product Description Box -->
+<div id="detailsBox"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-about">
+      <h3>About Us</h3>
+      <p>Delicious food delivered fresh with quality ingredients.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="order.html">Orders</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p>Email: support@foodie.com</p>
+      <p>Phone: +91 98765 43210</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Foodie. All Rights Reserved.
+  </div>
+</footer>
+
+<script src="details.js"></script>
+
+<script>
+function toggleMenu() {
+  const nav = document.querySelector("nav ul");
+  const toggle = document.querySelector(".menu-toggle");
+  
+  nav.classList.toggle("active");
+  toggle.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>

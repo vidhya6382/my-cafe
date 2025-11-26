@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vidhya</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" a href="about.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">Café Vidhya</div>
+
+      <nav>
+        <ul id="navList">
+          <li><a href="home.html" class="active">Home</a></li>
+          <li><a href="about.html" class="active2">About</a></li>
+          <li><a href="menu.html"class="active3">Menu</a></li>
+          <li><a href="online order.html"class="active4">Order Online</a></li>
+          <li><a href="blog.html"class="active5">Blog</a></li>
+          <li><a href="contact.html"class="active6">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+    <br>
+    <br>
+    <br>
+  <section class="about-hero" style="padding:80px 8%; text-align:center;">
+    <h1>About Café Vidhya</h1>
+    <p>
+      Welcome to Café Vidhya! Where taste meets tradition. Our mission is to serve love and flavor in every bite. Since our beginning, we've been dedicated to crafting memorable experiences for our guests.
+    </p>
+  </section>
+  <section class="mission-vision" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:50px;">
+    <div class="q" style="padding:20px; flex:1; min-width:250px;">
+      <h3>Our Mission</h3>
+      <p>To serve delicious, high-quality food and beverages in a welcoming and cozy environment, ensuring every guest leaves with a smile.</p>
+    </div>
+    <div class="q" style="padding:20px; flex:1; min-width:250px;">
+      <h3>Our Vision</h3>
+      <p>To be recognized as the café that brings people together through exceptional taste, authentic experiences, and sustainable practices.</p>
+    </div>
+    <div class="q" style="padding:20px; flex:1; min-width:250px;">
+      <h3>Our Values</h3>
+      <p>Fresh ingredients, authentic flavors, customer happiness, and a commitment to sustainable practices.</p>
+    </div>
+  </section>
+  <section class="our-story" style="padding:50px 8%; text-align:center;">
+    <h2>Our Story</h2>
+    <p>
+      Café Vidhya started as a small family-run café in Chennai. Over the years, we have grown into a beloved local spot where tradition meets modern taste. Every recipe carries a piece of our journey, blending classic flavors with contemporary twists.
+    </p>
+  </section>
+  <section class="team" style="padding:50px 8%; text-align:center;">
+    <h2>Meet Our Team</h2>
+    <div class="team-members" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:30px;">
+      <div class="team-member q" style="padding:20px; flex:1; min-width:200px;">
+        <h4>Chef Vidhya</h4>
+        <p>Head Chef & Founder</p>
+      </div>
+      <div class="team-member q" style="padding:20px; flex:1; min-width:200px;">
+        <h4>Arun</h4>
+        <p>Barista Extraordinaire</p>
+      </div>
+      <div class="team-member q" style="padding:20px; flex:1; min-width:200px;">
+        <h4>Priya</h4>
+        <p>Customer Happiness Manager</p>
+      </div>
+    </div>
+  </section>
+  <section class="testimonials" style="padding:50px 8%; text-align:center;">
+    <h2>What Our Guests Say</h2>
+    <p class="about">
+      "Best coffee in town! The atmosphere is cozy and warm." – Riya S.<br>
+      "I love the friendly staff and delicious pastries." – Karthik M.<br>
+      "Café Vidhya feels like a second home." – Meera P.
+    </p>
+  </section>
+<footer class="footer">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h4>Café Vidhya</h4>
+          <p>
+            Where taste meets tradition. Serving love and flavor in every bite!
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <p>✔ 123 Main Street, Chennai</p>
+          <p>☎ +91 6382183563</p>
+          <p>💌 cafevidhya@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Café Vidhya | Designed with ❤️ by Vidhya</p>
+      </div>
+    </footer>
+    <script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navList = document.getElementById("navList");
+
+  menuToggle.addEventListener("click", () => {
+    navList.classList.toggle("active");
+    menuToggle.classList.toggle("open");
+  });
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>

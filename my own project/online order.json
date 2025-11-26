@@ -1,0 +1,163 @@
+[
+  {
+    "id": 1,
+    "name": "Grilled Chicken Skewers",
+    "price": 280,
+    "image": "image5.jpeg",
+    "description": "Juicy grilled chicken skewers marinated in spices and cooked to perfection. A perfect protein-packed snack or side dish."
+  },
+  {
+    "id": 2,
+    "name": "Pancakes with Syrup",
+    "price": 550,
+    "image": "image4.jpeg",
+    "description": "Fluffy pancakes served with sweet maple syrup. A delightful breakfast treat for all ages."
+  },
+  {
+    "id": 3,
+    "name": "Chicken Burger With Fries",
+    "price": 360,
+    "image": "image3.jpeg",
+    "description": "A crispy chicken burger loaded with fresh veggies and served with golden french fries."
+  },
+  {
+    "id": 4,
+    "name": "Indian Thali(Roti,Curry,Rice)",
+    "price": 100,
+    "image": "image2.jpeg",
+    "description": "Traditional Indian thali with roti, curry, and rice — a complete and satisfying meal."
+  },
+  {
+    "id": 5,
+    "name": "Crispy Chicken Burger",
+    "price": 270,
+    "image": "image33.avif",
+    "description": "Crispy chicken patty packed inside a soft bun with fresh veggies and sauces."
+  },
+  {
+    "id": 6,
+    "name": "Lobster Curry Plate",
+    "price": 1200,
+    "image": "image6.jpeg",
+    "description": "Premium lobster cooked in rich curry spices, served hot for seafood lovers."
+  },
+  {
+    "id": 7,
+    "name": "Grilled Chicken Platter",
+    "price": 600,
+    "image": "image7.jpeg",
+    "description": "A full grilled chicken platter served with salad and soft bread. Perfect for a wholesome meal."
+  },
+  {
+    "id": 8,
+    "name": "Toast With Cream & Syrap",
+    "price": 270,
+    "image": "image8.jpeg",
+    "description": "Crunchy toast topped with fresh cream and sweet syrup for a quick dessert-style snack."
+  },
+  {
+    "id": 9,
+    "name": "Multi-dish Platter",
+    "price": 800,
+    "image": "image9.jpeg",
+    "description": "A mix platter featuring multiple dishes — ideal for family sharing or party meals."
+  },
+  {
+    "id": 10,
+    "name": "Roasted Chicken With Herbs",
+    "price": 400,
+    "image": "image10.jpeg",
+    "description": "Tender chicken roasted with aromatic herbs and spices for a flavourful experience."
+  },
+  {
+    "id": 11,
+    "name": "South Indian Veg Thali",
+    "price": 650,
+    "image": "image12.jpeg",
+    "description": "Delicious South Indian vegetarian thali with rice, sambar, rasam, poriyal, and more."
+  },
+  {
+    "id": 12,
+    "name": "Burger,Fries & Nuggets",
+    "price": 550,
+    "image": "image13.jpeg",
+    "description": "A combo meal including burger, crispy fries, and tasty chicken nuggets — full value pack."
+  },
+  {
+    "id": 13,
+    "name": "Multi-item Feast Platter",
+    "price": 450,
+    "image": "image14.jpeg",
+    "description": "A feast platter with a variety of meal portions designed for sharing and celebrations."
+  },
+  {
+    "id": 14,
+    "name": "Rotti with Chicken Curry",
+    "price": 510,
+    "image": "image15.jpeg",
+    "description": "Soft rotti served with spicy chicken curry — a comfort food favourite."
+  },
+  {
+    "id": 15,
+    "name": "Burger + Shake Combo",
+    "price": 250,
+    "image": "image16.jpeg",
+    "description": "A value combo of juicy burger and chilled milkshake — perfect for a quick meal."
+  },
+  {
+    "id": 16,
+    "name": "Chicken Curry with Rice",
+    "price": 450,
+    "image": "image17.jpeg",
+    "description": "Traditional chicken curry paired with steamed rice for a hearty and fulfilling meal."
+  },
+  {
+    "id": 17,
+    "name": "Fried Chicken Snack Bowl",
+    "price": 350,
+    "image": "image18.jpeg",
+    "description": "Crispy fried chicken pieces served in a snack bowl — great for munching anytime."
+  },
+  {
+    "id": 18,
+    "name": "Multi-Dish Dinner Spread",
+    "price": 350,
+    "image": "image20.jpeg",
+    "description": "A spread of multiple dishes suitable for dinner gatherings and group meals."
+  },
+  {
+    "id": 20,
+    "name": "Chicken Biryani",
+    "price": 350,
+    "image": "image22.jpeg",
+    "description": "Aromatic chicken biryani cooked with basmati rice, spices, and tender chicken pieces."
+  },
+  {
+    "id": 21,
+    "name": "Chicken Stick",
+    "price": 650,
+    "image": "image23.jpeg",
+    "description": "Long crispy chicken sticks — crunchy, juicy, and perfect as a snack."
+  },
+  {
+    "id": 22,
+    "name": "Samosa with Chutneys",
+    "price": 250,
+    "image": "image24.jpeg",
+    "description": "Crispy samosas served with tangy and spicy chutneys for an authentic Indian flavour."
+  },
+  {
+    "id": 23,
+    "name": "Chicken Stir-Fry Bowl",
+    "price": 250,
+    "image": "image25.jpeg",
+    "description": "Healthy stir-fried chicken with veggies served in a bowl — nutritious and tasty."
+  },
+  {
+    "id": 24,
+    "name": "Grilled Chicken Plate",
+    "price": 450,
+    "image": "image26.jpeg",
+    "description": "A plate of perfectly grilled chicken served with fresh salad and dipping sauce."
+  }
+]
